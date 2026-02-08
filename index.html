@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>携程旅行 2025 年度热门城市榜单</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 自定义字体与全局样式 */
+        body {
+            font-family: 'Nunito', 'Noto Sans SC', sans-serif;
+            background-color: #F0F4F8;
+            overflow-x: hidden;
+        }
+
+        /* 携程品牌颜色与变量 */
+        :root {
+            --ctrip-orange: #FF6B35;
+            --ctrip-blue: #4ECDC4;
+            --ctrip-yellow: #FFE66D;
+            --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--ctrip-orange);
+            border-radius: 10px;
+        }
+
+        /* 动画效果 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes float-delayed {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes paper-plane {
+            0% { transform: translate(-100vw, 100vh) rotate(15deg) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translate(100vw, -20vh) rotate(45deg) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0px rgba(255, 107, 53, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 107, 53, 0); }
+        }
+
+        @keyframes cloud-drift {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100vw); }
+        }
+
+        /* 动画实用类 */
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-delayed { animation: float-delayed 5s ease-in-out infinite; }
+        .animate-plane { animation: paper-plane 15s linear infinite; }
+        .animate-pulse-btn { animation: pulse-soft 2s infinite; }
+        
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s var(--bounce);
+        }
+        
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 折叠面板动画 */
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-content.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="text-gray-700 antialiased">
+
+    <!-- 英雄形象区 -->
+    <header class="relative min-h-[90vh] flex flex-col justify-center items-center overflow-hidden bg-white text-center px-4">
+        <!-- 背景装饰 -->
+        <div class="absolute top-10 left-10 w-32 h-32 bg-yellow-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"></div>
+        <div class="absolute top-10 right-10 w-32 h-32 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float-delayed"></div>
+        <div class="absolute -bottom-8 left-20 w-48 h-48 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"></div>
+        
+        <!-- 纸飞机 -->
+        <div class="absolute z-0 pointer-events-none text-6xl animate-plane">✈️</div>
+
+        <!-- 云朵 -->
+        <div class="absolute top-20 left-0 text-6xl opacity-40" style="animation: cloud-drift 25s linear infinite;">☁️</div>
+        <div class="absolute top-40 left-0 text-4xl opacity-30" style="animation: cloud-drift 35s linear infinite; animation-delay: -10s;">☁️</div>
+
+        <div class="z-10 relative">
+            <span class="inline-block py-1 px-3 rounded-full bg-[#FFE66D] text-orange-800 text-sm font-bold mb-4 transform -rotate-2 shadow-sm">
+                🏆 2025年度官方榜单
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-gray-800 mb-4 tracking-tight leading-tight">
+                <span class="text-[#FF6B35]">2025</span> 旅游大赏
+            </h1>
+            <div class="h-12 mb-6">
+                <span id="typewriter" class="text-xl md:text-2xl text-gray-500 font-semibold"></span><span class="animate-pulse text-[#FF6B35]">|</span>
+            </div>
+            
+            <button onclick="document.getElementById('city-grid').scrollIntoView({behavior: 'smooth'})" 
+                    class="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-200 bg-[#FF6B35] rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 animate-pulse-btn hover:scale-105 active:scale-95 shadow-lg">
+                开始探索
+                <svg class="w-5 h-5 ml-2 -mr-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- 筛选区 -->
+    <div class="sticky top-0 z-40 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-3" id="filters">
+            <button class="filter-btn active bg-gray-800 text-white px-5 py-2 rounded-full text-sm font-bold transition-all hover:scale-105" data-filter="all">全部风格</button>
+            <button class="filter-btn bg-white text-gray-600 border border-gray-200 px-5 py-2 rounded-full text-sm font-bold transition-all hover:border-[#FF6B35] hover:text-[#FF6B35] hover:scale-105" data-filter="foodie">🍜 吃货最爱</button>
+            <button class="filter-btn bg-white text-gray-600 border border-gray-200 px-5 py-2 rounded-full text-sm font-bold transition-all hover:border-[#4ECDC4] hover:text-[#4ECDC4] hover:scale-105" data-filter="nature">⛰️ 山水风景</button>
+            <button class="filter-btn bg-white text-gray-600 border border-gray-200 px-5 py-2 rounded-full text-sm font-bold transition-all hover:border-[#FFE66D] hover:text-orange-600 hover:scale-105" data-filter="history">🏯 历史古都</button>
+            <button class="filter-btn bg-white text-gray-600 border border-gray-200 px-5 py-2 rounded-full text-sm font-bold transition-all hover:border-blue-500 hover:text-blue-500 hover:scale-105" data-filter="urban">🏙️ 都市潮流</button>
+        </div>
+    </div>
+
+    <!-- 城市网格 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div id="city-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 perspective-1000">
+            <!-- 由 JS 动态注入 -->
+        </div>
+    </main>
+
+    <!-- 底部召唤区 -->
+    <section class="bg-gradient-to-br from-[#4ECDC4] to-teal-600 py-20 text-white overflow-hidden relative">
+        <div class="max-w-4xl mx-auto text-center relative z-10 px-4">
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-6">下一站，携程陪你出发</h2>
+            <p class="text-xl mb-10 opacity-90">加入 <span id="counter" class="font-bold text-[#FFE66D] text-2xl">0</span> 亿旅行者的选择，探索大美世界。</p>
+            
+            <div class="bg-white p-2 rounded-full shadow-2xl flex flex-col sm:flex-row items-center max-w-lg mx-auto transform hover:scale-105 transition-transform duration-300">
+                <div class="flex-grow w-full">
+                    <div class="relative">
+                        <span class="absolute left-4 top-3.5 text-gray-400">📍</span>
+                        <input type="text" placeholder="你想去哪里？" class="w-full pl-10 pr-4 py-3 rounded-full text-gray-800 focus:outline-none placeholder-gray-400">
+                    </div>
+                </div>
+                <button class="w-full sm:w-auto mt-2 sm:mt-0 bg-[#FF6B35] text-white font-bold py-3 px-8 rounded-full shadow-md hover:bg-orange-600 transition-colors">
+                    搜索行程
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-gray-200 py-8 text-center text-gray-400 text-sm">
+        <p>&copy; 2025 携程旅行设计概念。版权所有。</p>
+    </footer>
+
+    <script>
+        // --- 核心数据 ---
+        const citiesData = [
+            {
+                id: 1,
+                name: "西安",
+                rank: 1,
+                emoji: "🗿",
+                type: "history",
+                typeName: "历史古都",
+                tagline: "碳水天堂：步数刷得再多也赶不上吃的速度",
+                colors: "from-orange-100 to-red-50",
+                services: { hotel: "¥350", home: "¥200", transport: "地铁+共享单车" },
+                reviews: [
+                    { user: "🍜", text: "吃不完的肉夹馍！回民街虽然游客多但真的有氛围。", stars: 5 },
+                    { user: "🧐", text: "兵马俑太震撼了，一定要请个讲解员！", stars: 5 },
+                    { user: "🚴", text: "城墙骑行看夕阳，这是独属于古城的浪漫。", stars: 4 }
+                ]
+            },
+            {
+                id: 2,
+                name: "成都",
+                rank: 2,
+                emoji: "🐼",
+                type: "foodie",
+                typeName: "吃货最爱",
+                tagline: "熊猫卖萌，火锅进攻，这就是极致巴适",
+                colors: "from-green-100 to-teal-50",
+                services: { hotel: "¥400", home: "¥250", transport: "成都地铁" },
+                reviews: [
+                    { user: "🌶️", text: "微辣是我最后的尊严！快给我递奶！", stars: 5 },
+                    { user: "📷", text: "熊猫基地建议7点就去排队，不然只能看人头。", stars: 4 },
+                    { user: "🍵", text: "人民公园掏个耳朵喝杯茶，爽到起飞。", stars: 5 }
+                ]
+            },
+            {
+                id: 3,
+                name: "重庆",
+                rank: 3,
+                emoji: "🌉",
+                type: "urban",
+                typeName: "都市潮流",
+                tagline: "8D魔幻赛博之城，导航在这里已经放弃治疗",
+                colors: "from-red-100 to-orange-50",
+                services: { hotel: "¥380", home: "¥220", transport: "跨江索道/穿楼轻轨" },
+                reviews: [
+                    { user: "🤯", text: "1楼是马路，11楼出来还是马路？这就是重庆。", stars: 5 },
+                    { user: "🌃", text: "洪崖洞的夜景真的神似《千与千寻》。", stars: 5 },
+                    { user: "🚶", text: "准备一双好鞋，这里的台阶会让你怀疑人生。", stars: 4 }
+                ]
+            },
+            {
+                id: 4,
+                name: "三亚",
+                rank: 4,
+                emoji: "🥥",
+                type: "nature",
+                typeName: "山水风景",
+                tagline: "东方夏威夷：除了看海就是躺平吹晚风",
+                colors: "from-blue-100 to-cyan-50",
+                services: { hotel: "¥800", home: "¥400", transport: "租车自驾" },
+                reviews: [
+                    { user: "🏖️", text: "亚龙湾的水质绝了，清澈见底。", stars: 5 },
+                    { user: "🦞", text: "海鲜市场买单前记得看秤，注意防坑。", stars: 3 },
+                    { user: "😴", text: "在酒店瘫着看落日就是最好的休假方式。", stars: 5 }
+                ]
+            },
+            {
+                id: 5,
+                name: "上海",
+                rank: 5,
+                emoji: "🏙️",
+                type: "urban",
+                typeName: "都市潮流",
+                tagline: "血管里流的是咖啡，眼里装的是外滩繁华",
+                colors: "from-purple-100 to-indigo-50",
+                services: { hotel: "¥600", home: "¥350", transport: "磁悬浮/便利地铁" },
+                reviews: [
+                    { user: "☕", text: "这里的咖啡店大概比全世界加起来都多。", stars: 5 },
+                    { user: "🌃", text: "外滩的万国建筑群无论看多少遍都震撼。", stars: 5 },
+                    { user: "🛍️", text: "南京路太挤了，去武康路Citywalk更舒服。", stars: 4 }
+                ]
+            },
+            {
+                id: 6,
+                name: "北京",
+                rank: 6,
+                emoji: "🏯",
+                type: "history",
+                typeName: "历史古都",
+                tagline: "红墙金瓦皇家范，还有入口即化的脆皮烤鸭",
+                colors: "from-yellow-100 to-orange-50",
+                services: { hotel: "¥550", home: "¥300", transport: "地铁/京B摩托" },
+                reviews: [
+                    { user: "🧗", text: "不到长城非好汉，爬完长城变瘫汉。", stars: 5 },
+                    { user: "🦆", text: "正宗挂炉烤鸭真的太香了，皮蘸糖是灵魂。", stars: 5 },
+                    { user: "🚇", text: "地铁很发达，但晚高峰的1号线是真的狠。", stars: 4 }
+                ]
+            },
+            {
+                id: 7,
+                name: "桂林",
+                rank: 7,
+                emoji: "🎋",
+                type: "nature",
+                typeName: "山水风景",
+                tagline: "活在水墨画里：山水甲天下，米粉甲桂林",
+                colors: "from-emerald-100 to-green-50",
+                services: { hotel: "¥300", home: "¥150", transport: "竹筏/游轮" },
+                reviews: [
+                    { user: "🛶", text: "漓江漂流是真的美，每一帧都是壁纸。", stars: 5 },
+                    { user: "🍜", text: "早起嗦一碗正宗桂林米粉，元气满满。", stars: 5 },
+                    { user: "📸", text: "20元人民币背景打卡成功，风景如画。", stars: 5 }
+                ]
+            },
+            {
+                id: 8,
+                name: "长沙",
+                rank: 8,
+                emoji: "🦞",
+                type: "foodie",
+                typeName: "吃货最爱",
+                tagline: "睡觉是不可能的，唯有口味虾和奶茶永恒",
+                colors: "from-red-200 to-red-50",
+                services: { hotel: "¥350", home: "¥200", transport: "多线地铁" },
+                reviews: [
+                    { user: "🥛", text: "茶颜悦色真的好喝，排队一小时也值了。", stars: 4 },
+                    { user: "🌙", text: "这座城市真的没有夜晚，凌晨都在排队。", stars: 5 },
+                    { user: "🌶️", text: "臭豆腐闻着臭吃着香，一定要加辣！", stars: 5 }
+                ]
+            },
+            {
+                id: 9,
+                name: "拉萨",
+                rank: 9,
+                emoji: "🏔️",
+                type: "nature",
+                typeName: "山水风景",
+                tagline: "离天空最近的地方：带上你的信仰（和氧气罐）",
+                colors: "from-sky-100 to-blue-50",
+                services: { hotel: "¥450", home: "¥300", transport: "旅游大巴" },
+                reviews: [
+                    { user: "🙏", text: "布达拉宫的庄严感是无法用语言形容的。", stars: 5 },
+                    { user: "💨", text: "第一天千万不要剧烈运动，高原反应不是闹着玩的。", stars: 4 },
+                    { user: "☀️", text: "紫外线超级强！一定要做好防晒。", stars: 5 }
+                ]
+            },
+            {
+                id: 10,
+                name: "哈尔滨",
+                rank: 10,
+                emoji: "❄️",
+                type: "nature",
+                typeName: "山水风景",
+                tagline: "冰雪奇缘：零下三十度的俄罗斯风情魔法",
+                colors: "from-cyan-100 to-blue-50",
+                services: { hotel: "¥400", home: "¥250", transport: "网约车" },
+                reviews: [
+                    { user: "🧊", text: "冰雪大世界就是现实版的《冰雪奇缘》。", stars: 5 },
+                    { user: "🧣", text: "穿两层裤子！认真地！南方孩子要注意保暖。", stars: 5 },
+                    { user: "🍞", text: "中央大街的大列巴和马迭尔冰棍是绝配。", stars: 4 }
+                ]
+            }
+        ];
+
+        // --- DOM 元素 ---
+        const grid = document.getElementById('city-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const typewriterEl = document.getElementById('typewriter');
+        const counterEl = document.getElementById('counter');
+
+        // --- 打字机效果 ---
+        const subtitleText = "Top 10 热门城市，为你提供一站式完美度假方案";
+        let charIndex = 0;
+        
+        function typeWriter() {
+            if (charIndex < subtitleText.length) {
+                typewriterEl.textContent += subtitleText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        setTimeout(typeWriter, 1000);
+
+        // --- 渲染函数 ---
+        function renderStars(count) {
+            return "⭐".repeat(count);
+        }
+
+        function createCard(city) {
+            const reviewsHtml = city.reviews.map(review => `
+                <div class="bg-white/60 p-3 rounded-lg mb-2 text-sm shadow-sm border border-white">
+                    <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-gray-200 rounded-full w-6 h-6 flex items-center justify-center text-xs">${review.user}</span>
+                            <span class="text-xs text-yellow-500">${renderStars(review.stars)}</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"${review.text}"</p>
+                </div>
+            `).join('');
+
+            return `
+                <div class="city-card group relative h-full scroll-reveal" data-type="${city.type}">
+                    <div class="card-inner relative bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 border-b-4 border-[${city.colors.split(' ')[1].replace('to-', '')}] h-full flex flex-col">
+                        
+                        <div class="h-48 bg-gradient-to-br ${city.colors} flex flex-col items-center justify-center relative overflow-hidden p-6 text-center">
+                            <div class="absolute top-4 left-4 bg-[#FF6B35] text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg z-10 animate-pulse">
+                                TOP ${city.rank}
+                            </div>
+                            <div class="text-8xl transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500 drop-shadow-md">
+                                ${city.emoji}
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex-grow flex flex-col relative z-20 bg-white">
+                            <div class="flex justify-between items-end mb-2">
+                                <h3 class="text-2xl font-extrabold text-gray-800">${city.name}</h3>
+                                <span class="text-xs font-bold uppercase tracking-wider text-gray-400 bg-gray-100 px-2 py-1 rounded-md">${city.typeName}</span>
+                            </div>
+                            
+                            <p class="text-gray-600 font-medium mb-6 leading-relaxed flex-grow">
+                                "${city.tagline}"
+                            </p>
+
+                            <!-- 一站式服务栏 -->
+                            <div class="bg-gray-50 rounded-xl p-2 mb-4 flex justify-between gap-1 border border-gray-100">
+                                <div class="group/tooltip relative flex-1 text-center py-2 cursor-pointer hover:bg-white hover:shadow-sm rounded-lg transition-all">
+                                    <div class="text-lg">🏨</div>
+                                    <div class="text-[10px] font-bold text-gray-400">特惠酒店</div>
+                                    <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover/tooltip:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+                                        起价 ${city.services.hotel}
+                                    </div>
+                                </div>
+                                <div class="group/tooltip relative flex-1 text-center py-2 cursor-pointer hover:bg-white hover:shadow-sm rounded-lg transition-all">
+                                    <div class="text-lg">🏠</div>
+                                    <div class="text-[10px] font-bold text-gray-400">精品民宿</div>
+                                    <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover/tooltip:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+                                        起价 ${city.services.home}
+                                    </div>
+                                </div>
+                                <div class="group/tooltip relative flex-1 text-center py-2 cursor-pointer hover:bg-white hover:shadow-sm rounded-lg transition-all">
+                                    <div class="text-lg">🚗</div>
+                                    <div class="text-[10px] font-bold text-gray-400">交通指南</div>
+                                    <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover/tooltip:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+                                        推荐：${city.services.transport}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="w-full py-2 flex items-center justify-center text-[#4ECDC4] font-bold text-sm hover:text-teal-600 transition-colors focus:outline-none" onclick="toggleAccordion(${city.id}, this)">
+                                看看真实旅行者怎么说
+                                <svg class="w-4 h-4 ml-1 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                        </div>
+
+                        <div id="acc-${city.id}" class="accordion-content bg-gray-50 px-6 pb-6">
+                            <div class="pt-2 border-t border-gray-100">
+                                ${reviewsHtml}
+                                <a href="#" class="block text-center text-xs text-[#FF6B35] font-bold mt-3 hover:underline">查看更多 300+ 条真实评价</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGrid(filter = "all") {
+            grid.innerHTML = "";
+            const filteredData = filter === "all" 
+                ? citiesData 
+                : citiesData.filter(city => city.type === filter);
+            
+            filteredData.forEach(city => {
+                grid.innerHTML += createCard(city);
+            });
+
+            setupObservers();
+            setupTilt();
+        }
+
+        // --- 交互逻辑 ---
+
+        window.toggleAccordion = function(id, btn) {
+            const content = document.getElementById(`acc-${id}`);
+            const arrow = btn.querySelector('svg');
+            const isOpen = content.classList.contains('open');
+            
+            document.querySelectorAll('.accordion-content').forEach(el => {
+                if(el.id !== `acc-${id}`) {
+                    el.classList.remove('open');
+                    const otherBtn = el.previousElementSibling.querySelector('svg');
+                    if(otherBtn) otherBtn.classList.remove('rotate-180');
+                }
+            });
+
+            if (isOpen) {
+                content.classList.remove('open');
+                arrow.classList.remove('rotate-180');
+            } else {
+                content.classList.add('open');
+                arrow.classList.add('rotate-180');
+            }
+        };
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gray-800', 'text-white');
+                    b.classList.add('bg-white', 'text-gray-600');
+                });
+                btn.classList.remove('bg-white', 'text-gray-600');
+                btn.classList.add('bg-gray-800', 'text-white');
+                renderGrid(btn.dataset.filter);
+            });
+        });
+
+        function setupObservers() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+        }
+
+        function setupTilt() {
+            const cards = document.querySelectorAll('.city-card');
+            cards.forEach(card => {
+                const inner = card.querySelector('.card-inner');
+                if(window.innerWidth > 768) {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        const centerX = rect.width / 2;
+                        const centerY = rect.height / 2;
+                        const rotateX = ((y - centerY) / centerY) * -5;
+                        const rotateY = ((x - centerX) / centerX) * 5;
+                        inner.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02) translateY(-8px)`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        inner.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale(1) translateY(0)`;
+                    });
+                }
+            });
+        }
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = (progress * (end - start) + start).toFixed(1);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    animateValue(counterEl, 0, 4.2, 2000);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        });
+        counterObserver.observe(document.querySelector('.bg-gradient-to-br'));
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGrid();
+        });
+
+    </script>
+</body>
+</html>
